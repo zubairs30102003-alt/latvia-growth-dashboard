@@ -82,7 +82,7 @@ st.markdown(
     <div style='text-align: center; padding: 10px 0 0 0;'>
         <h1 style='color: #1B4F72; margin-bottom: 0;'>Latvia Growth Monitor</h1>
         <p style='color: #5D6D7E; font-size: 18px; margin-top: 5px;'>
-            Inspired by the European Scaleup Monitor — Data Driven Entrepreneurship
+            Inspired by the European Scaleup Monitor ( Data Driven Entrepreneurship)
         </p>
     </div>
     """,
