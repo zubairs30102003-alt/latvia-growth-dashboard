@@ -293,7 +293,11 @@ for ind in industries:
         short_name = ind.split(" - ")[0] if " - " in ind else ind
         ind_data.append({"Industry": ind, "Short": short_name, "Pct": pct, "Num": num, "Obs": obs})
 
-ind_df_chart = pd.DataFrame(ind_data).sort_values("Pct", ascending=True)
+ind_df_chart = pd.DataFrame(ind_data)
+if ind_df_chart.empty:
+    st.info("No industries with enough observations (≥30 firms) for the current filters.")
+    st.stop()
+ind_df_chart = ind_df_chart.sort_values("Pct", ascending=True)
 
 fig_ind = go.Figure(
     go.Bar(
@@ -338,7 +342,11 @@ for reg in regions:
     if obs >= 20:
         reg_data.append({"Region": reg, "Pct": pct, "Num": num, "Obs": obs})
 
-reg_df_chart = pd.DataFrame(reg_data).sort_values("Pct", ascending=True)
+reg_df_chart = pd.DataFrame(reg_data)
+if reg_df_chart.empty:
+    st.info("No regions with enough observations (≥20 firms) for the current filters.")
+    st.stop()
+reg_df_chart = reg_df_chart.sort_values("Pct", ascending=True)
 
 fig_reg = go.Figure(
     go.Bar(
@@ -391,6 +399,10 @@ for ind in sorted(filtered["NACE Rev. 2 main section"].dropna().unique().tolist(
     if has_data:
         heat_industries.append(ind)
         heat_data.append(row)
+
+if not heat_data:
+    st.info("No industries with enough observations (≥30 firms) for the heatmap.")
+    st.stop()
 
 fig_heat = go.Figure(
     go.Heatmap(
